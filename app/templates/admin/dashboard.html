@@ -1,0 +1,74 @@
+{% extends "base.html" %} {% block title %} Admin Dashboard | Sid Analytics {%
+endblock %} {% block content %}
+
+<section class="admin-dashboard">
+  <div class="container">
+    <div class="admin-dashboard-header">
+      <div>
+        <span class="admin-label"> ADMIN PANEL </span>
+
+        <h1>Portfolio Dashboard</h1>
+
+        <p>Manage your portfolio content from one place.</p>
+      </div>
+
+      <a href="{{ url_for('admin.logout') }}" class="admin-logout-btn">
+        <i class="fas fa-right-from-bracket"></i>
+
+        Logout
+      </a>
+    </div>
+
+    <div class="admin-cards">
+      <div class="admin-card">
+        <i class="fas fa-briefcase"></i>
+
+        <h3>Experience</h3>
+
+        <p>Manage professional experience.</p>
+      </div>
+
+      <div class="admin-card">
+        <i class="fas fa-code"></i>
+
+        <h3>Skills</h3>
+
+        <p>Manage technical skills.</p>
+      </div>
+
+      <div class="admin-card">
+        <i class="fas fa-folder-open"></i>
+
+        <h3>Projects</h3>
+
+        <p>Manage portfolio projects.</p>
+      </div>
+
+      <div class="admin-card">
+        <i class="fas fa-certificate"></i>
+
+        <h3>Certifications</h3>
+
+        <p>Manage certifications.</p>
+      </div>
+
+      <div class="admin-card">
+        <i class="fas fa-link"></i>
+
+        <h3>Coding Profiles</h3>
+
+        <p>Manage coding profiles.</p>
+      </div>
+
+      <div class="admin-card">
+        <i class="fas fa-envelope"></i>
+
+        <h3>Messages</h3>
+
+        <p>View contact submissions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

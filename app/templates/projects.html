@@ -1,0 +1,130 @@
+{% extends "base.html" %} {% block title %} Projects | Sid Analytics {% endblock
+%} {% block content %}
+
+<!-- ==========================================
+     Projects Header
+========================================== -->
+
+<section class="projects-page-header">
+  <div class="container">
+    <h1>Projects</h1>
+
+    <p>
+      A selection of data analytics, business intelligence, machine learning and
+      AI-driven projects.
+    </p>
+  </div>
+</section>
+
+<!-- ==========================================
+     Category Filter
+========================================== -->
+
+<section class="projects-section">
+  <div class="container">
+    <div class="project-filters">
+      <a
+        href="{{ url_for('project.projects') }}"
+        class="filter-btn {% if not selected_category %}active{% endif %}"
+      >
+        All
+      </a>
+
+      {% for category in categories %}
+
+      <a
+        href="{{ url_for('project.projects', category=category.category) }}"
+        class="filter-btn {% if selected_category == category.category %}active{% endif %}"
+      >
+        {{ category.category }}
+      </a>
+
+      {% endfor %}
+    </div>
+
+    <!-- ==========================================
+             Project Cards
+        ========================================== -->
+
+    <div class="projects-page-grid">
+      {% for project in projects %}
+
+      <div class="project-page-card">
+        {% if project.image %}
+
+        <div class="project-image">
+          <img
+            src="{{ url_for('static', filename='images/' ~ project.image) }}"
+            alt="{{ project.title }}"
+          />
+        </div>
+
+        {% endif %}
+
+        <div class="project-card-content">
+          <span class="project-category"> {{ project.category }} </span>
+
+          <h3>{{ project.title }}</h3>
+
+          {% if project.duration %}
+
+          <p class="project-duration">
+            <i class="fa-regular fa-calendar"></i>
+            {{ project.duration }}
+          </p>
+
+          {% endif %} {% if project.description %}
+
+          <p class="project-description">{{ project.description }}</p>
+
+          {% endif %} {% if project.technologies %}
+
+          <div class="project-technologies">
+            {% for tech in project.technologies.split(',') %}
+
+            <span> {{ tech.strip() }} </span>
+
+            {% endfor %}
+          </div>
+
+          {% endif %}
+
+          <div class="project-actions">
+            <a
+              href="{{ url_for('project.project_details', project_id=project.project_id) }}"
+              class="project-details-btn"
+            >
+              View Details
+            </a>
+
+            {% if project.github_link %}
+
+            <a
+              href="{{ project.github_link }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-github-btn"
+            >
+              <i class="fab fa-github"></i>
+              GitHub
+            </a>
+
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% else %}
+
+      <div class="no-projects">
+        <h3>No projects found</h3>
+
+        <p>No projects are available in this category.</p>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,252 @@
+{% extends "base.html" %} {% block title %} About | Sid Portfolio {% endblock %}
+{% block content %}
+
+<section class="about-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 text-center">
+        <img
+          src="{{ url_for('static', filename='images/profile.png') }}"
+          class="about-image"
+          alt="Profile"
+        />
+      </div>
+
+      <div class="col-lg-7">
+        <h5 class="about-tag">ABOUT ME</h5>
+
+        <h2 class="about-title">{{ profile.full_name }}</h2>
+
+        <h4 class="about-designation">{{ profile.designation }}</h4>
+
+        <p class="about-summary">{{ summary.summary }}</p>
+
+        <div class="about-info">
+          <div class="info-item">
+            <strong>Location :</strong>
+            {{ profile.location }}
+          </div>
+
+          <div class="info-item">
+            <strong>Email :</strong>
+            {{ profile.email }}
+          </div>
+
+          <div class="info-item">
+            <strong>GitHub :</strong>
+            {{ profile.github }}
+          </div>
+
+          <div class="info-item">
+            <strong>LinkedIn :</strong>
+            {{ profile.linkedin }}
+          </div>
+        </div>
+
+        <a href="#" class="btn btn-primary mt-4"> Download Resume </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+Professional Timeline
+========================================== -->
+
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Professional Journey</h2>
+
+      <p>Career growth and major professional milestones.</p>
+    </div>
+
+    <div class="timeline">
+      {% for job in experience %}
+
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>{{ job.designation }}</h3>
+
+          <h5>{{ job.company_name }}</h5>
+
+          <span class="timeline-date">
+            {{ job.start_date }} - {% if job.currently_working %} Present {%
+            else %} {{ job.end_date }} {% endif %}
+          </span>
+
+          <p>{{ job.description }}</p>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+Experience Highlights
+========================================== -->
+
+<section class="highlights-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Experience Highlights</h2>
+
+      <p>Professional achievements throughout my career.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-3">
+        <div class="highlight-card">
+          <h2>2.5+</h2>
+
+          <p>Years Experience</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="highlight-card">
+          <h2>20+</h2>
+
+          <p>Enterprise Projects</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="highlight-card">
+          <h2>190+</h2>
+
+          <p>Dashboards Built</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="highlight-card">
+          <h2>1M+</h2>
+
+          <p>Records Processed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+Animated Statistics
+========================================== -->
+
+<section class="about-stats">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <h1 class="counter" data-target="10000">0</h1>
+
+        <p>LLM Responses Reviewed</p>
+      </div>
+
+      <div class="col-md-3">
+        <h1 class="counter" data-target="45">0</h1>
+
+        <p>Accuracy Improvement (%)</p>
+      </div>
+
+      <div class="col-md-3">
+        <h1 class="counter" data-target="100">0</h1>
+
+        <p>Dashboards Automated</p>
+      </div>
+
+      <div class="col-md-3">
+        <h1 class="counter" data-target="15">0</h1>
+
+        <p>Enterprise Clients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================== -->
+<!-- Personal Information -->
+<!-- ===================================== -->
+
+<section class="personal-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Personal Information</h2>
+      <p>Professional profile at a glance.</p>
+    </div>
+
+    <div class="personal-grid">
+      <div class="info-card">
+        <h5>Full Name</h5>
+        <p>{{ profile.full_name }}</p>
+      </div>
+
+      <div class="info-card">
+        <h5>Designation</h5>
+        <p>{{ profile.designation }}</p>
+      </div>
+
+      <div class="info-card">
+        <h5>Location</h5>
+        <p>{{ profile.location }}</p>
+      </div>
+
+      <div class="info-card">
+        <h5>Email</h5>
+        <p>{{ profile.email }}</p>
+      </div>
+
+      <div class="info-card">
+        <h5>GitHub</h5>
+
+        <a href="{{ profile.github }}" target="_blank"> Visit Profile </a>
+      </div>
+
+      <div class="info-card">
+        <h5>LinkedIn</h5>
+
+        <a href="{{ profile.linkedin }}" target="_blank"> Visit Profile </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resume-section">
+  <div class="container text-center">
+    <h2>Resume</h2>
+
+    <p>Download my latest professional resume.</p>
+
+    <a href="{{ resume_url }}" class="btn btn-primary btn-lg" download>
+      <i class="fa-solid fa-download"></i>
+
+      Download Resume
+    </a>
+  </div>
+</section>
+
+<section class="achievement-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Professional Achievements</h2>
+    </div>
+
+    <div class="achievement-grid">
+      {% for achievement in achievements %}
+
+      <div class="achievement-card">
+        <i class="fa-solid fa-award"></i>
+
+        <h4>{{ achievement.achievement_title }}</h4>
+
+        <p>{{ achievement.description }}</p>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

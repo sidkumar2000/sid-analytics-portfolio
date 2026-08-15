@@ -1,0 +1,289 @@
+{% extends "base.html" %} {% block title %} Home | Sid Analytics Portfolio {%
+endblock %} {% block content %}
+
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- LEFT SIDE -->
+
+      <div class="col-lg-7">
+        <span class="hero-tag"> 👋 Welcome to my Portfolio </span>
+
+        <h4 class="hero-small">Hello, I'm</h4>
+
+        <h1 class="hero-title">{{ profile.full_name }}</h1>
+
+        <h2 class="hero-designation">{{ profile.designation }}</h2>
+
+        <p class="hero-location">
+          <i class="fa-solid fa-location-dot"></i>
+
+          {{ profile.location }}
+        </p>
+
+        <p class="hero-description">
+          Passionate about transforming raw data into business insights using
+          Python, SQL, Power BI, and AI/LLM technologies.
+        </p>
+
+        <div class="hero-buttons mt-4">
+          <a href="#" class="btn btn-primary btn-lg me-3">
+            <i class="fas fa-download"></i>
+            Download Resume
+          </a>
+
+          <a href="/projects" class="btn btn-outline-light btn-lg me-3">
+            <i class="fas fa-code"></i>
+            View Projects
+          </a>
+          <a href="/contact" class="btn btn-info btn-lg">
+            <i class="fas fa-envelope"></i>
+            Contact Me
+          </a>
+        </div>
+        <div class="social-links mt-5">
+          <a href="{{ profile.github }}" target="_blank" class="social-icon">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="{{ profile.linkedin }}" target="_blank" class="social-icon">
+            <i class="fab fa-linkedin"></i>
+          </a>
+        </div>
+
+        <div class="hero-social">
+          <a href="{{ profile.github }}" target="_blank">
+            <i class="fab fa-github"></i>
+          </a>
+
+          <a href="{{ profile.linkedin }}" target="_blank">
+            <i class="fab fa-linkedin"></i>
+          </a>
+
+          <a href="mailto:{{ profile.email }}">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+
+      <div class="col-lg-5 text-center">
+        <img
+          src="{{ url_for('static', filename='images/profile.png') }}"
+          class="profile-image"
+          alt="Profile Image"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     Technical Skills
+========================================== -->
+
+<section class="skills-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Technical Skills</h2>
+      <p>
+        Core technologies and expertise used to build data-driven and AI-powered
+        solutions.
+      </p>
+    </div>
+
+    <div class="skills-content">
+      <div class="skill-category">
+        <h4>Data Analytics & Business Intelligence</h4>
+        <p>
+          Exploratory Data Analysis (EDA), Data Cleaning, Statistical Modeling,
+          Dashboard Development, Power BI (DAX, Power Query), Advanced Excel
+        </p>
+      </div>
+
+      <div class="skill-category">
+        <h4>AI & LLM Systems</h4>
+        <p>
+          Prompt Engineering, Response Rating, Preference Ranking, Hallucination
+          Detection, Dataset Curation, RLHF Support, Annotation Guidelines, QA &
+          Error Analysis
+        </p>
+      </div>
+
+      <div class="skill-category">
+        <h4>Programming & Databases</h4>
+        <p>
+          Python (Pandas, NumPy, Matplotlib, Seaborn), SQL, MySQL, Microsoft SQL
+          Server
+        </p>
+      </div>
+
+      <div class="skill-category">
+        <h4>Tools & Platforms</h4>
+        <p>
+          Git, GitHub, VS Code, Multimango (LLM Evaluation Framework), Insights
+          Pulse
+        </p>
+      </div>
+
+      <div class="skill-category">
+        <h4>Product & Methodology</h4>
+        <p>
+          Agile / Scrum, Data-Driven Decision Making, Stakeholder Management,
+          Cross-functional Collaboration
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= -->
+<!-- Technology Slider -->
+<!-- ========================= -->
+
+<section class="technology-section">
+  <div class="container">
+    <h2 class="section-title">Technology Stack</h2>
+
+    <div class="slider">
+      <div class="slide-track">
+        <!-- First Set -->
+
+        <div class="tech-card">Python</div>
+        <div class="tech-card">SQL</div>
+        <div class="tech-card">MySQL</div>
+        <div class="tech-card">Flask</div>
+        <div class="tech-card">Power BI</div>
+        <div class="tech-card">Pandas</div>
+        <div class="tech-card">NumPy</div>
+        <div class="tech-card">Git</div>
+        <div class="tech-card">GitHub</div>
+        <div class="tech-card">HTML5</div>
+        <div class="tech-card">CSS3</div>
+        <div class="tech-card">JavaScript</div>
+
+        <!-- Duplicate Set (for infinite loop) -->
+
+        <div class="tech-card">Python</div>
+        <div class="tech-card">SQL</div>
+        <div class="tech-card">MySQL</div>
+        <div class="tech-card">Flask</div>
+        <div class="tech-card">Power BI</div>
+        <div class="tech-card">Pandas</div>
+        <div class="tech-card">NumPy</div>
+        <div class="tech-card">Git</div>
+        <div class="tech-card">GitHub</div>
+        <div class="tech-card">HTML5</div>
+        <div class="tech-card">CSS3</div>
+        <div class="tech-card">JavaScript</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================= -->
+<!-- Featured Projects -->
+<!-- ========================================= -->
+
+<section class="featured-projects">
+  <div class="container">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects-grid">
+      {% for project in projects %}
+
+      <div class="project-card">
+        <h3>{{ project.title }}</h3>
+
+        <span class="project-category"> {{ project.category }} </span>
+
+        <p class="technology">
+          <strong>Tech:</strong>
+
+          {{ project.technologies }}
+        </p>
+
+        <p>
+          <strong>Duration:</strong>
+
+          {{ project.duration }}
+        </p>
+
+        <p class="description">{{ project.description }}</p>
+
+        {% if project.github_link %}
+
+        <a href="{{ project.github_link }}" target="_blank" class="project-btn">
+          GitHub Repository
+        </a>
+
+        {% endif %}
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     Statistics Section
+========================================== -->
+
+<section class="stats-section">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="stat-card">
+          <h2 class="counter" data-target="{{ summary.years_of_experience }}">
+            0
+          </h2>
+
+          <p>Years Experience</p>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="stat-card">
+          <h2 class="counter" data-target="{{ summary.projects_completed }}">
+            0
+          </h2>
+
+          <p>Projects</p>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="stat-card">
+          <h2 class="counter" data-target="{{ summary.dashboards_created }}">
+            0
+          </h2>
+
+          <p>Dashboards</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <h2 class="counter" data-target="{{ summary.records_processed }}">
+            0
+          </h2>
+
+          <p>Records Processed</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card">
+          <h2 class="counter" data-target="{{ summary.ai_responses_reviewed }}">
+            0
+          </h2>
+
+          <p>AI Responses</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

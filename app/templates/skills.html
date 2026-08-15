@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block title %} Skills | Sid Analytics {% endblock
+%} {% block content %}
+
+<!-- ==========================================
+     Skills Header
+========================================== -->
+
+<section class="skills-page-header">
+  <div class="container">
+    <h1>Technical Skills</h1>
+
+    <p>
+      Core technologies and expertise used to build data-driven and AI-powered
+      solutions.
+    </p>
+  </div>
+</section>
+
+<!-- ==========================================
+     Skills Content
+========================================== -->
+
+<section class="skills-page-section">
+  <div class="container">
+    <div class="skills-list">
+      {% for category in skills|groupby("category") %}
+
+      <div class="skill-category-row">
+        <h3>{{ category.grouper }}</h3>
+
+        <p>
+          {% for skill in category.list %} {{ skill.skill_name }}{% if not
+          loop.last %}, {% endif %} {% endfor %}
+        </p>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

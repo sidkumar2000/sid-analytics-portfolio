@@ -1,0 +1,190 @@
+{% extends "base.html" %} {% block title %} Contact | Sid Analytics {% endblock
+%} {% block content %}
+
+<section class="contact-section">
+  <div class="container">
+    <!-- ==========================================
+             Header
+        =========================================== -->
+
+    <div class="contact-header">
+      <h1>Let's Work Together</h1>
+
+      <p>
+        Have a project, opportunity or question? Feel free to get in touch with
+        me.
+      </p>
+    </div>
+
+    <!-- ==========================================
+             Flash Messages
+        =========================================== -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %} {% if
+    messages %}
+
+    <div class="contact-messages">
+      {% for category, message in messages %}
+
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+
+      {% endfor %}
+    </div>
+
+    {% endif %} {% endwith %}
+
+    <!-- ==========================================
+             Contact Layout
+        =========================================== -->
+
+    <div class="contact-wrapper">
+      <!-- ======================================
+                 Contact Information
+            ======================================= -->
+
+      <div class="contact-info">
+        <h2>Get In Touch</h2>
+
+        <p>
+          I'm open to discussing Data Analytics, Business Intelligence, AI/LLM
+          projects and new opportunities.
+        </p>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div>
+            <h4>Email</h4>
+
+            <a href="mailto:sid@email.com"> sid@email.com </a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div>
+            <h4>Location</h4>
+
+            <p>Prayagraj, India</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <i class="fa-brands fa-linkedin"></i>
+          </div>
+
+          <div>
+            <h4>LinkedIn</h4>
+
+            <a href="https://linkedin.com/in/sid" target="_blank">
+              linkedin.com/in/sid
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <i class="fa-brands fa-github"></i>
+          </div>
+
+          <div>
+            <h4>GitHub</h4>
+
+            <a href="https://github.com/sid" target="_blank">
+              github.com/sid
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================
+                 Contact Form
+            ======================================= -->
+
+      <div class="contact-form-card">
+        <h2>Send Me a Message</h2>
+
+        <p>
+          Fill out the form below and I'll get back to you as soon as possible.
+        </p>
+
+        <form method="POST" action="{{ url_for('contact.contact') }}">
+          <!-- Name -->
+
+          <div class="form-group">
+            <label for="name"> Full Name </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+              minlength="2"
+            />
+          </div>
+
+          <!-- Email -->
+
+          <div class="form-group">
+            <label for="email"> Email Address </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <!-- Subject -->
+
+          <div class="form-group">
+            <label for="subject"> Subject </label>
+
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="What would you like to discuss?"
+              required
+              minlength="3"
+            />
+          </div>
+
+          <!-- Message -->
+
+          <div class="form-group">
+            <label for="message"> Message </label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Write your message..."
+              required
+              minlength="10"
+            ></textarea>
+          </div>
+
+          <!-- Submit -->
+
+          <button type="submit" class="contact-submit-btn">
+            Send Message
+
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

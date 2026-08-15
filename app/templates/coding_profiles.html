@@ -1,0 +1,70 @@
+{% extends "base.html" %} {% block title %} Coding Profiles | Sid Analytics {%
+endblock %} {% block content %}
+
+<section class="coding-profiles-section">
+  <div class="container">
+    <!-- Page Header -->
+
+    <div class="coding-profiles-header">
+      <h1>Coding Profiles</h1>
+
+      <p>
+        Explore my coding, development and technical profiles across popular
+        platforms.
+      </p>
+    </div>
+
+    <!-- Profiles -->
+
+    <div class="coding-profiles-grid">
+      {% for profile in profiles %}
+
+      <div class="coding-profile-card">
+        <!-- Icon -->
+
+        <div class="coding-profile-icon">
+          {% if profile.platform == "GitHub" %}
+
+          <i class="fa-brands fa-github"></i>
+
+          {% elif profile.platform == "LeetCode" %}
+
+          <i class="fa-solid fa-code"></i>
+
+          {% elif profile.platform == "HackerRank" %}
+
+          <i class="fa-solid fa-laptop-code"></i>
+
+          {% else %}
+
+          <i class="fa-solid fa-code"></i>
+
+          {% endif %}
+        </div>
+
+        <!-- Profile Information -->
+
+        <div class="coding-profile-content">
+          <h3>{{ profile.platform }}</h3>
+
+          <p class="profile-username">@{{ profile.username }}</p>
+
+          <a
+            href="{{ profile.profile_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="profile-btn"
+          >
+            Visit Profile
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

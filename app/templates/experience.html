@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block title %} Experience | Sid Analytics {%
+endblock %} {% block content %}
+
+<section class="experience-banner">
+  <div class="container">
+    <h1>Professional Experience</h1>
+
+    <p>
+      My professional journey in Data Analytics, Business Intelligence, Python
+      development, SQL and AI/LLM Engineering.
+    </p>
+  </div>
+</section>
+
+<section class="experience-section">
+
+    <div class="container">
+
+        {% for job in experiences %}
+
+        <div class="experience-card">
+          <span class="company"> {{ job.company_name }} </span>
+
+          <h3>{{ job.designation }}</h3>
+
+          <p class="location">
+            <i class="fa-solid fa-location-dot"></i>
+
+            {{ job.location }}
+          </p>
+
+          <p class="duration">
+            <i class="fa-solid fa-calendar"></i>
+
+            {{ job.start_date }} - {% if job.currently_working %} Present {%
+            else %} {{ job.end_date }} {% endif %}
+          </p>
+
+          <p class="description">{{ job.description }}</p>
+
+          <div class="technology-list">
+            {% for tech in job.technologies.split(',') %}
+
+            <span class="tech-badge"> {{ tech.strip() }} </span>
+
+            {% endfor %}
+          </div>
+        </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
