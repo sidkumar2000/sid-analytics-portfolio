@@ -17,7 +17,11 @@ from app.routes.admin import admin_bp
 
 def create_app():
 
-    app = Flask(__name__)
+    app = Flask(
+        __name__,static_folder="static", 
+        static_url_path="/static", 
+        template_folder="templates"
+        )
     login_manager = LoginManager()
 
     login_manager.login_view = "admin.login"

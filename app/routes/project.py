@@ -14,6 +14,7 @@ project_bp = Blueprint("project", __name__)
 def projects():
 
     category = request.args.get("category")
+    print("PROJECT CATEGORY:", category)
 
     if category:
 
